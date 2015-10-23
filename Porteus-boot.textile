@@ -2,7 +2,7 @@
 
 Encrypted save file supported.
 
-Never use the same **live** folder name for more DebianDog frugall install on different partitions. Use different folder name for more DebianDog frugal install. You will find information and example boot code at the end of this post.
+Never use the same **live** folder name for more DebianDog frugal install on different partitions. Use different folder name for more DebianDog frugal install. You will find information and example boot code at the end of this post.
 
 The **initrd1.xz** file is edited from Fred with help from sfs from "puppyrus.org":http://www.puppyrus.org/ for use only with DebianDog.
 
