@@ -16,10 +16,12 @@ The easiest way to test this save file option is to download this archive with 1
 Add *persistence* in kernel boot line otherwise no save file will be used.
 
 Example boot code after extracting /live folder from the iso on top of sda1.
-*title DebianDog Wheezy live-boot-3x (sda1)
+```
+title DebianDog Wheezy live-boot-3x (sda1)
 root=(hd0,0) 
 kernel /live/vmlinuz1 boot=live config persistence swapon rw-basemount quickreboot noeject
-initrd /live/initrd.img*
+initrd /live/initrd.img
+```
 
 "Read more about live-boot-3x code options here".:http://live-systems.org/manpages/stable/en/html/live-boot.7.html
 
@@ -28,35 +30,44 @@ The patch also fixes the swapon (or swap) boot parameter for live-boot-3 and swa
 The patch is added only in DebianDog-Squeeze and Wheezy. In DebianDog-Jessie and SID this patch is not included since the problem is fixed and adding rw-basemount is not needed (it is not a problem to add rw-basemount booting DebianDog-Jessie and SID but it does nothing).
 
 Example boot code for (sda1) using *encrypted* save file inside /live folder:
-*title DebianDog Wheezy live-boot-3 Persistence Encrypted 
+```
+title DebianDog Wheezy live-boot-3 Persistence Encrypted 
 rootnoverify (hd0,0)
 kernel /live/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount persistence persistence-path=/live/ persistence-encryption=none,luks 
-initrd /live/initrd.img*
+initrd /live/initrd.img
+```
 
 *rw-basemount* (or basemountmode=rw,noatime) mounts the boot partition read and write.
 *persistence-path=/live/* - the path where persistence save file is located (/live/persistence in this example)
 *persistence-encryption=none,luks* - the system will search fo Luks encrypted or no-encrypted save file or save partition (or save file located inside encrypted partition).
 
 Creating save file from command line:
-*dd if=/dev/null of=/path-to/persistence bs=1M seek=2000 # for 2GB save file
-mkfs.ext3 -F /path-to/persistence*
+```
+dd if=/dev/null of=/path-to/persistence bs=1M seek=2000 # for 2GB save file
+mkfs.ext3 -F /path-to/persistence
+```
 
 But you need to create persistence.conf file with this content for full peristence. Note file persistence.conf needs to end with a new empty line or persistence won't work (thanks for the tip, Step):
-*/ union*
+```
+/ union
+
+```
 
 
 Then copy the persistence.conf file inside persistence save file:
-*mkdir /mntpt
+```
+mkdir /mntpt
 mount -o loop /path-to/persistence /mntpt
 cp /path-to/persistence.conf /mntpt
 umount /mntpt
-rmdir /mntpt*
+rmdir /mntpt
+```
 
 "More information about the content options in persistence.conf file here.":http://live-systems.org/manpages/stable/en/html/persistence.conf.5.html
 
 You can setup more than one live-boot-3 DebianDog frugal install in different folder names the same way as in live-boot-2
 
 */etc/fstab* - if you like to edit this file manually adding mount points remove [b]swapon[/b] option from boot code. Otherwise it will create new empty /etc/fstab on boot or only with swap partition line  if swap partition is available. If you do it you can still swapon partition on boot by creating symlink /opt/bin/mount-swap in /root/Startup:
-*ln -sf /opt/bin/mount-swap /root/Startup*
+```ln -sf /opt/bin/mount-swap /root/Startup```
 
 "More information about this you can read here":http://www.murga-linux.com/puppy/viewtopic.php?p=831037#831037 "and here.":http://www.murga-linux.com/puppy/viewtopic.php?p=831100#831100
