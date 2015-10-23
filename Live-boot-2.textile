@@ -1,0 +1,45 @@
+*DebianDog live-boot-2:*
+
+Never use the same *live* folder name for more DebianDog frugal install on different partitions. Use different folder name for more DebianDog frugal install. You will find information and example boot code at the end of this post.
+
+Boot with *initrd1.img* created with initramfs-tools-v2.x.
+Or Debian-Live-Squeeze boot and save file options.
+
+The easiest way to test DebianDog live-rw save file:
+Download this archive with 1Gb example "live-rw save file":http://smokey01.com/saintless/1gb-example-save-file.zip
+Extract it at top of any ext or vfat partition 
+
+Add *persistent* in kernel boot line and reboot.
+
+Example boot code after extracting /live folder on top of sda1.
+*title DebianDog (sda1)
+root=(hd0,0) 
+kernel /live/vmlinuz1 boot=live config persistent swapon quickreboot noprompt showmounts
+initrd /live/initrd1.img*
+
+DebianDog will use this *live-rw* save file on boot. If you remove *persistent* from the boot code no save file will be used.
+
+Instead live-rw save file you can use ext partition with label live-rw.
+
+"Read more about live-boot-2x code options here.":http://live-systems.org/manpages/oldstable/en/html/live-boot.7.html
+
+Information from William:
+"Workaround how to use live-rw save file on NTFS partition:":http://ns1.murga-projects.com/puppy/viewtopic.php?p=758027&sid=e6d575d4e2a5f4371ba064c5e210e400#758027
+
+And how to boot from directory other than /live:
+
+If you extracted the whole live folder INCLUDING the containing directory called *live* from DebianDog iso and put it in /debiandog_jwm on say /dev/sda1 (i.e. first partition of device sda) the following menu.lst stanza could be used:
+
+*title debiandog_jwm (on first partition of drive /dev/sda = hd0,0)
+root=(hd0,0)
+kernel /debiandog_jwm/live/vmlinuz1 boot=live config persistent swapon quickreboot noprompt showmounts live-media-path=debiandog_jwm/live/
+initrd /debiandog_jwm/live/initrd1.img*
+
+If alternatively you extract the CONTENTS ONLY OF DebianDog-Wheezy iso's *live* directory into /debiandog_jwm on partition /dev/sdb2 (i.e. the second partition of device sdb), the following menu.lst stanza could be used:
+
+*title debiandog_jwm (on second partition of device /dev/sdb = hd1,1)
+root=(hd1,1)
+kernel /debiandog_jwm/vmlinuz1 boot=live config persistent swapon quickreboot noprompt showmounts live-media-path=debiandog_jwm/
+initrd /debiandog_jwm/initrd1.img*
+
+*Note:* if /live is missing from the boot code you can not use porteus-boot method since it will search for /live folder and will exit with error if it can not find it.
