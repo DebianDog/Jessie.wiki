@@ -1,0 +1,56 @@
+**DebianDog porteus-boot**:
+
+Encrypted save file supported.
+
+Never use the same **live** folder name for more DebianDog frugall install on different partitions. Use different folder name for more DebianDog frugal install. You will find information and example boot code at the end of this post.
+
+The **initrd1.xz** file is edited from Fred with help from sfs from "puppyrus.org":http://www.puppyrus.org/ for use only with DebianDog.
+
+Different from Porteus this boot method uses .squashfs modules extension instead .xzm and /live instead /debian folder, but the save file options are the same as in Porteus.
+
+You can skip **from=/** in the kernel boot line but it is better to keep it this way. For example if want to place folder /live inside folder /deb you need to use from=/deb/
+
+**copy2ram** parameter will copy all available modules inside /live and its subfolders in RAM.
+
+Boot code examples after extracting /live folder from the iso on top of sda1:
+
+Copy to RAM without saving changes:
+*title Debian-PorteusDog Wheezy (sda1)
+root (hd0,0)
+kernel /live/vmlinuz1 noauto from=/ copy2ram
+initrd /live/initrd1.xz*
+
+This will create automatically /live/changes folder for changes:
+*title Debian-PorteusDog Wheezy (sda1) 
+root (hd0,0) 
+kernel /live/vmlinuz1 noauto from=/ changes=/live/
+initrd /live/initrd1.xz*
+
+This need to be created "changes.dat" (or whatever custom name) savefile first for saving changes:
+*title PorteusDog (sda1) 
+root (hd0,0) 
+kernel /live/vmlinuz1 noauto from=/ changes=/live/changes.dat 
+initrd /live/initrd1.xz*
+
+This way of saving changes is equivalent of "pupmode=13" in puppy , saving changes only at shutdown:
+*title PorteusDog (sda1) 
+root (hd0,0) 
+kernel /live/vmlinuz1 noauto from=/ changes=EXIT:/live/changes.dat 
+initrd /live/initrd1.xz*
+Note for last example: there will be prompt for save or not to save. Also for prompt to create savefile first time boot. 
+
+Like the previous one saving changes only at shutdown but in folder changes:
+*title PorteusDog (sda1) 
+root (hd0,0)
+kernel /live/vmlinuz1 noauto from=/ changes=EXIT:/live/
+initrd /live/initrd1.xz*
+
+For the last two boot codes only "changes=EXIT:/path-to-save-file/folder" you can type from terminal:
+*save2flash*
+This will save in the middle of a session.
+
+Porteus initrd1.xz file depends on /live folder. It will search for folder with name **live** and if it is not found an error message will appear. But you can place /live in any folder with different name and to use this code (inside folder /debiandog_jwm for example):
+*title PorteusDog (sda1) 
+root (hd0,0)
+kernel /debiandog_jwm/live/vmlinuz1 noauto from=/debiandog_jwm/ 
+initrd /debiandog_jwm/live/initrd1.xz*
