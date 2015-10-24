@@ -9,3 +9,7 @@ DebianDog is very small 32-bit Debian Live CD shaped to look and act like Puppy 
 [Bugs and fixes information](https://github.com/DebianDog/Jessie/issues/1)
 
 [Forum thread](http://murga-linux.com/puppy/viewtopic.php?t=99460)
+
+![Jwm](https://github.com/DebianDog/Jessie/blob/master/screenshots/DebianDog-Jessie-jwm.jpg?raw=true)
+
+![OpenBox](https://github.com/DebianDog/Jessie/blob/master/screenshots/DebianDog-Jessie-openbox.jpg?raw=true)
