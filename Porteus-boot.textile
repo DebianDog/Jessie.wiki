@@ -48,6 +48,9 @@ For the last two boot codes only "changes=EXIT:/path-to-save-file/folder" you ca
 ```save2flash```
 This will save in the middle of a session.
 **Note about changes=EXIT:/ boot code:** It is recommended to check for free space before saving changes on Exit or using save2flash. "Read here how to do it.":http://murga-linux.com/puppy/viewtopic.php?p=865343#865343
+"Or use this new save setup module from Fred.":http://murga-linux.com/puppy/viewtopic.php?p=870196#870196
+The testing module is available for download with sfs-get and from here: "99-new-save-setup.squashfs":http://kazzascorner.com.au/saintless/DebianDog/DebianDog-Jessie/Extra-modules/
+"99-new-save-setup-Readme.txt":http://kazzascorner.com.au/saintless/DebianDog/DebianDog-Jessie/Extra-modules/99-new-save-setup-Readme.txt
 
 ***
 
