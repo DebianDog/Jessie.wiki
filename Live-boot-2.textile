@@ -23,7 +23,7 @@ DebianDog will use this *live-rw* save file on boot. If you remove *persistent* 
 
 Instead live-rw save file you can use ext partition with label live-rw.
 
-"Read more about live-boot-2x code options here.":http://live-systems.org/manpages/oldstable/en/html/live-boot.7.html
+"Read more about live-boot-2x code options here.":https://github.com/MintPup/DebianDog-Squeeze/wiki/live-boot-2.0-docs
 
 Information from William:
 "Workaround how to use live-rw save file on NTFS partition:":http://ns1.murga-projects.com/puppy/viewtopic.php?p=758027&sid=e6d575d4e2a5f4371ba064c5e210e400#758027
