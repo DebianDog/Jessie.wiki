@@ -23,7 +23,7 @@ kernel /live/vmlinuz1 boot=live config persistence swapon rw-basemount quickrebo
 initrd /live/initrd.img
 ```
 
-"Read more about live-boot-3x code options here".:http://live-systems.org/manpages/stable/en/html/live-boot.7.html
+"Read more about live-boot-3x code options here.":https://github.com/MintPup/DebianDog-Squeeze/wiki/live-boot-3.0,-4.0-docs
 
 Thanks to *dzz* from "Refracta":http://www.ibiblio.org/refracta/ forum and his initrd patch we can use encrypted save file or partition even on the same partition where /live folder is located (boot partition). The patch triggers boot code parameter *rw-basemount*. The standard boot script live is replaced with a patched version from /opt/bin/special/patch-live-initrd/files/scripts (included in DebianDog-Jwm version iso).
 The patch also fixes the swapon (or swap) boot parameter for live-boot-3 and swapon on boot works.
@@ -63,7 +63,7 @@ umount /mntpt
 rmdir /mntpt
 ```
 
-"More information about the content options in persistence.conf file here.":http://live-systems.org/manpages/stable/en/html/persistence.conf.5.html
+"More information about the content options in persistence.conf file here.":https://github.com/MintPup/DebianDog-Squeeze/wiki/live-boot-3.0,-4.0-docs
 
 You can setup more than one live-boot-3 DebianDog frugal install in different folder names the same way as in live-boot-2
 
