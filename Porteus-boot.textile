@@ -59,3 +59,22 @@ Porteus initrd1.xz file depends on /live folder. It will search for folder with 
 root (hd0,0)
 kernel /debiandog_jwm/live/vmlinuz1 noauto from=/debiandog_jwm/ 
 initrd /debiandog_jwm/live/initrd1.xz```
+
+***
+
+Examples for several DebianDog frugal install on different partitions and different save files (using from=):
+
+```title PorteusDog (sda1) 
+root (hd0,0)
+kernel /DD-1/live/vmlinuz1 noauto from=/DD-1/ changes=/DD-1/live/changes.dat
+initrd /DD-1/live/initrd1.xz```
+
+```title PorteusDog (sda2) 
+root (hd0,1)
+kernel /DD-2/live/vmlinuz1 noauto from=/DD-2/ changes=/DD-2/live/changes.dat
+initrd /DD-2/live/initrd1.xz```
+
+```title PorteusDog (sda3) 
+root (hd0,2)
+kernel /DD-3/live/vmlinuz1 noauto from=/DD-3/ changes=/DD-3/live/changes.dat
+initrd /DD-3/live/initrd1.xz```
