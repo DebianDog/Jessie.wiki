@@ -48,3 +48,22 @@ initrd /debiandog_jwm/initrd1.img
 ```
 
 *Note:* if /live is missing from the boot code you can not use porteus-boot method since it will search for /live folder and will exit with error if it can not find it.
+
+***
+
+Examples for several DebianDog frugal install on different partitions and different save files (using live-media-path= and persistent-path=):
+
+```title DebianDog live-boot-2 Persistent from /DD-1 folder on sda1
+root (hd0,0)
+kernel /DD-1/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-1/ persistent persistent-path=DD-1/
+initrd /DD-1/initrd.img```
+
+```title DebianDog live-boot-2 Persistent from /DD-2 folder on sda2
+root (hd0,0)
+kernel /DD-2/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-2/ persistent persistent-path=DD-2/
+initrd /DD-2/initrd.img```
+
+```title DebianDog live-boot-2 Persistent from /DD-3 folder on sda3
+root (hd0,0)
+kernel /DD-3/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-3/ persistent persistent-path=DD-3/
+initrd /DD-3/initrd.img```
