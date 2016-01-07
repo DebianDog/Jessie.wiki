@@ -78,15 +78,15 @@ Examples for several DebianDog frugal install on different partitions and differ
 
 ```title DebianDog live-boot-3 Persistence from /DD-1 folder on sda1
 root (hd0,0)
-kernel /DD-1/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-1/ persistence persistence-path=/DD-1/
+kernel /DD-1/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-1/ persistence persistence-path=DD-1/
 initrd /DD-1/initrd.img```
 
 ```title DebianDog live-boot-3 Persistence from /DD-2 folder on sda2
-root (hd0,0)
-kernel /DD-2/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-2/ persistence persistence-path=/DD-2/
+root (hd0,1)
+kernel /DD-2/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-2/ persistence persistence-path=DD-2/
 initrd /DD-2/initrd.img```
 
 ```title DebianDog live-boot-3 Persistence from /DD-3 folder on sda3
-root (hd0,0)
-kernel /DD-3/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-3/ persistence persistence-path=/DD-3/
+root (hd0,2)
+kernel /DD-3/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-3/ persistence persistence-path=DD-3/
 initrd /DD-3/initrd.img```
