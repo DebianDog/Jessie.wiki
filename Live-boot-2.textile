@@ -14,7 +14,7 @@ Add *persistent* in kernel boot line and reboot.
 Example boot code after extracting /live folder on top of sda1.
 ```
 title DebianDog (sda1)
-root=(hd0,0) 
+root (hd0,0) 
 kernel /live/vmlinuz1 boot=live config persistent swapon quickreboot noprompt showmounts
 initrd /live/initrd1.img
 ```
@@ -33,7 +33,7 @@ And how to boot from directory other than /live:
 If you extracted the whole live folder INCLUDING the containing directory called *live* from DebianDog iso and put it in /debiandog_jwm on say /dev/sda1 (i.e. first partition of device sda) the following menu.lst stanza could be used:
 ```
 title debiandog_jwm (on first partition of drive /dev/sda = hd0,0)
-root=(hd0,0)
+root (hd0,0)
 kernel /debiandog_jwm/live/vmlinuz1 boot=live config persistent swapon quickreboot noprompt showmounts live-media-path=debiandog_jwm/live/
 initrd /debiandog_jwm/live/initrd1.img
 ```
@@ -42,7 +42,7 @@ If alternatively you extract the CONTENTS ONLY OF DebianDog-Wheezy iso's *live* 
 
 ```
 title debiandog_jwm (on second partition of device /dev/sdb = hd1,1)
-root=(hd1,1)
+root (hd1,1)
 kernel /debiandog_jwm/vmlinuz1 boot=live config persistent swapon quickreboot noprompt showmounts live-media-path=debiandog_jwm/
 initrd /debiandog_jwm/initrd1.img
 ```
@@ -59,11 +59,11 @@ kernel /DD-1/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount l
 initrd /DD-1/initrd.img```
 
 ```title DebianDog live-boot-2 Persistent from /DD-2 folder on sda2
-root (hd0,0)
+root (hd0,1)
 kernel /DD-2/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-2/ persistent persistent-path=DD-2/
 initrd /DD-2/initrd.img```
 
 ```title DebianDog live-boot-2 Persistent from /DD-3 folder on sda3
-root (hd0,0)
+root (hd0,2)
 kernel /DD-3/vmlinuz1 boot=live config swapon noeject quickreboot rw-basemount live-media-path=DD-3/ persistent persistent-path=DD-3/
 initrd /DD-3/initrd.img```
