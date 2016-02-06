@@ -1,0 +1,33 @@
+*Rufwoof* explained some advantages using LZ4 compressed modules in the "forum thread":http://murga-linux.com/puppy/viewtopic.php?p=885371&sid=248e04a149c05cf696b38653f5a6eee2#885371 and *Fred* made possible to add LZ4 boot option in DebianDog-Jessie without changing the included 3.16 kernel. For information LZ4 boot support is included in kernel 3.19 and later but to be able to compile all official -dkms modules from debian Jessie repository we have to keep the official Debian Jessie kernel (3.16).
+It is advanced user option - you need to use different initrd file, extra squashfs module with script modifications for LZ4 support inside "live" folder and different menu entry in grub.
+
+
+***
+
+
+This is what you need to do for DebianDog-Jessie *NOPAE* iso versions:
+"DebianDog-Jessie-openbox_xfce-2015-09-02.iso":https://github.com/DebianDog/Jessie/releases/download/v.1.0/DebianDog-Jessie-openbox_xfce-2015-09-02.iso
+"DebianDog-Jessie-jwm_icewm-2015-09-02.iso":https://github.com/DebianDog/Jessie/releases/download/v.1.0/DebianDog-Jessie-jwm_icewm-2015-09-02.iso
+
+Download and extract this archive inside "live" folder and read the ReadMe file inside:
+"3.16-NOPAE-kernel-squashfs-lz4-support.tar.gz":https://github.com/DebianDog/Jessie/releases/download/v.0.1/3.16-NOPAE-kernel-squashfs-lz4-support.tar.gz
+
+
+***
+
+
+This is what you need to do for DebianDog-Jessie *PAE* iso versions:
+"DebianDog-Jessie-openbox_xfce-2015-09-02-PAE.iso":https://github.com/DebianDog/Jessie/releases/download/v.1.0/DebianDog-Jessie-openbox_xfce-2015-09-02-PAE.iso
+"DebianDog-Jessie-jwm_icewm-2015-09-02-PAE.iso":https://github.com/DebianDog/Jessie/releases/download/v.1.0/DebianDog-Jessie-jwm_icewm-2015-09-02-PAE.iso
+
+Download and extract this archive inside "live" folder and read the ReadMe file inside:
+"3.16-PAE-kernel-squashfs-lz4-support.tar.gz":https://github.com/DebianDog/Jessie/releases/download/v.0.1/3.16-PAE-kernel-squashfs-lz4-support.tar.gz
+
+
+***
+
+
+Both archives are available for download also from SFS-get in DebianDog-Jessie and from "Kazza's site.":http://kazzascorner.com.au/saintless/DebianDog/DebianDog-Jessie/Extra-modules/
+
+
+***
