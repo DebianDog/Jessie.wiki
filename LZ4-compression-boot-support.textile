@@ -9,7 +9,7 @@ This is what you need to do for DebianDog-Jessie *NOPAE* iso versions:
 "DebianDog-Jessie-openbox_xfce-2015-09-02.iso":https://github.com/DebianDog/Jessie/releases/download/v.1.0/DebianDog-Jessie-openbox_xfce-2015-09-02.iso
 "DebianDog-Jessie-jwm_icewm-2015-09-02.iso":https://github.com/DebianDog/Jessie/releases/download/v.1.0/DebianDog-Jessie-jwm_icewm-2015-09-02.iso
 
-Download and extract this archive inside "live" folder and read the ReadMe file inside:
+Download and extract this archive and read the ReadMe file inside:
 "3.16-NOPAE-kernel-squashfs-lz4-support.tar.gz":https://github.com/DebianDog/Jessie/releases/download/v.0.1/3.16-NOPAE-kernel-squashfs-lz4-support.tar.gz
 "md5sum":https://github.com/DebianDog/Jessie/blob/master/md5sum
 
@@ -20,7 +20,7 @@ This is what you need to do for DebianDog-Jessie *PAE* iso versions:
 "DebianDog-Jessie-openbox_xfce-2015-09-02-PAE.iso":https://github.com/DebianDog/Jessie/releases/download/v.1.0/DebianDog-Jessie-openbox_xfce-2015-09-02-PAE.iso
 "DebianDog-Jessie-jwm_icewm-2015-09-02-PAE.iso":https://github.com/DebianDog/Jessie/releases/download/v.1.0/DebianDog-Jessie-jwm_icewm-2015-09-02-PAE.iso
 
-Download and extract this archive inside "live" folder and read the ReadMe file inside:
+Download and extract this archive and read the ReadMe file inside:
 "3.16-PAE-kernel-squashfs-lz4-support.tar.gz":https://github.com/DebianDog/Jessie/releases/download/v.0.1/3.16-PAE-kernel-squashfs-lz4-support.tar.gz
 "md5sum":https://github.com/DebianDog/Jessie/blob/master/md5sum
 
